@@ -1,0 +1,119 @@
+<!-- BEGIN app/views/layouts/application.html.erb --><!DOCTYPE html>
+<html>
+  <head>
+    <title>Vanguard Travel</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="csrf-param" content="authenticity_token" />
+<meta name="csrf-token" content="6vPp5rTwHLNEvSQF_R2xkjjMiLfN4IgMcU4wby7jMqdTRU6MxRW-jyA551nj82OOS8fzOxQVpkwGS_D21Nw9ZA" />
+    
+
+    
+
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <link rel="stylesheet" href="/assets/application-510249ad.css" data-turbo-track="reload" />
+    <script type="importmap" data-turbo-track="reload">{
+  "imports": {
+    "application": "/assets/application-bfcdf840.js",
+    "@hotwired/turbo-rails": "/assets/turbo.min-c1e82531.js",
+    "@hotwired/stimulus": "/assets/stimulus.min-4b1e420e.js",
+    "@hotwired/stimulus-loading": "/assets/stimulus-loading-1fc53fe7.js",
+    "controllers/airport_autocomplete_controller": "/assets/controllers/airport_autocomplete_controller-b44ca7a9.js",
+    "controllers/application": "/assets/controllers/application-3affb389.js",
+    "controllers/hello_controller": "/assets/controllers/hello_controller-708796bd.js",
+    "controllers": "/assets/controllers/index-ee64e1f1.js"
+  }
+}</script>
+<link rel="modulepreload" href="/assets/application-bfcdf840.js">
+<link rel="modulepreload" href="/assets/turbo.min-c1e82531.js">
+<link rel="modulepreload" href="/assets/stimulus.min-4b1e420e.js">
+<link rel="modulepreload" href="/assets/stimulus-loading-1fc53fe7.js">
+<link rel="modulepreload" href="/assets/controllers/airport_autocomplete_controller-b44ca7a9.js">
+<link rel="modulepreload" href="/assets/controllers/application-3affb389.js">
+<link rel="modulepreload" href="/assets/controllers/hello_controller-708796bd.js">
+<link rel="modulepreload" href="/assets/controllers/index-ee64e1f1.js">
+<script type="module">import "application"</script>
+    <style>
+      :root {
+        --primary: #008060;
+        --bg: #ffffff;
+        --text: #000000;
+        /* derived shades for hover/active; fallback to primary when color-mix unsupported */
+        --primary-600: color-mix(in srgb, var(--primary) 85%, black 15%);
+        --primary-700: color-mix(in srgb, var(--primary) 70%, black 30%);
+      }
+
+      /* Ensure the global page background/text follow the agency theme */
+      body { background: var(--bg) !important; color: var(--text) !important; }
+
+      /* Primary button hover/active should use derived shades */
+      .btn-primary:hover { background: var(--primary-600) !important; border-color: var(--primary-600) !important; }
+      .btn-primary:active { background: var(--primary-700) !important; border-color: var(--primary-700) !important; }
+
+      /* Make bold descriptions emphasize with the agency primary color */
+      strong, b { color: var(--primary) !important; }
+  /* Keep logout button/form inline in the topbar */
+  .inline-form { display: inline; }
+
+        .card { background: rgba(255,255,255,0.03); border-color: rgba(255,255,255,0.05); }
+        .topbar { background: rgba(255,255,255,0.02); }
+        /* tweak surfaces for darker mode */
+        :root { --surface: rgba(255,255,255,0.02); --border: rgba(255,255,255,0.04); }
+    </style>
+  </head>
+
+  <body>
+    <div class="topbar">
+      <span><strong>Vanguard Travel</strong></span>
+
+        <div class="spacer"></div>
+        <div class="cluster">
+          <a class="btn btn-ghost btn-sm" href="/">Início</a>
+          <a class="btn btn-ghost btn-sm" href="/agencies">Agência</a>
+          <a class="btn btn-ghost btn-sm" href="/agencies/bookings">Reservas</a>
+          <a class="btn btn-ghost btn-sm" href="/agencies/passengers">Passageiros</a>
+          <a class="btn btn-outline btn-sm" href="/agencies/1/edit">Editar Agência</a>
+        </div>
+        <span class="spacer"></span>
+        <span>Olá, Admin Demo</span>
+  <form class="inline-form" method="post" action="/users/sign_out"><input type="hidden" name="_method" value="delete" autocomplete="off" /><button class="btn btn-sm btn-outline" type="submit">Sair</button><input type="hidden" name="authenticity_token" value="zwC4YaWxmwClI5kMscSMeXQTgUN6s37Zqb-JlF6QCr4VKj9gSyYZduIOiPgsftxdJAfFw24NPtN0RivnlO_15w" autocomplete="off" /></form>
+    </div>
+
+      <div class="alert">You are already signed in.</div>
+
+    <main class="container stack">
+      <!-- BEGIN app/views/agencies/passengers/new.html.erb --><div class="container">
+  <h1>Novo Passageiro - Vanguard Demo</h1>
+
+  <div class="card space-top">
+    <!-- BEGIN app/views/agencies/passengers/_form.html.erb --><form action="/agencies/passengers" accept-charset="UTF-8" method="post"><input type="hidden" name="authenticity_token" value="PX6qy-Q0bss4q3-W6jVGbSCmiaTnhdBuqLjmBTV5YirDWKGjSSkdLSgoFT_u7Vr9pnX3Uqx5BdVk--HdQID3SA" autocomplete="off" />
+  <div class="stack">
+    <label>Nome</label>
+    <input type="text" name="pax[name]" id="pax_name" />
+
+    <label>CPF</label>
+    <input type="text" name="pax[cpf]" id="pax_cpf" />
+
+    <label>E-mail</label>
+    <input type="email" name="pax[email]" id="pax_email" />
+
+    <label>Telefone</label>
+    <input type="tel" name="pax[phone]" id="pax_phone" />
+
+    <div class="space-top">
+      <input type="submit" name="commit" value="Salvar" class="btn btn-primary" data-disable-with="Salvar" />
+      <a class="btn btn-ghost" href="/agencies/passengers">Cancelar</a>
+    </div>
+  </div>
+</form><!-- END app/views/agencies/passengers/_form.html.erb -->
+  </div>
+</div><!-- END app/views/agencies/passengers/new.html.erb -->
+    </main>
+  </body>
+</html>
+<!-- END app/views/layouts/application.html.erb -->

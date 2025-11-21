@@ -1,0 +1,69 @@
+<div class="stack">
+  <%= form_with model: @agency, local: true, html: { multipart: true } do |f| %>
+    <div>
+      <%= f.label :name %>
+      <%= f.text_field :name, required: true %>
+    </div>
+
+    <div>
+      <%= f.label :cnpj %>
+      <%= f.text_field :cnpj %>
+    </div>
+
+    <div>
+      <%= f.label :email %>
+      <%= f.email_field :email %>
+    </div>
+
+    <div>
+      <%= f.label :phone %>
+      <%= f.text_field :phone %>
+    </div>
+
+    <div>
+      <%= f.label :logo, 'Logo da agência' %>
+      <%= f.file_field :logo, accept: 'image/*' %>
+      <% if @agency.logo.attached? %>
+        <div class="space-top">
+          <%= image_tag url_for(@agency.logo), alt: 'Logo', style: 'max-height:80px; max-width:160px;' %>
+        </div>
+      <% end %>
+    </div>
+
+    <hr>
+
+    <div>
+      <%= f.label :theme_mode, 'Modo (tema)' %>
+      <div class="cluster">
+        <label class="btn-ghost">
+          <%= f.radio_button :theme_mode, 'light', checked: (@agency.theme_mode == 'light' || @agency.theme_mode.blank?) %>
+          Light
+        </label>
+        <label class="btn-ghost">
+          <%= f.radio_button :theme_mode, 'dark', checked: @agency.theme_mode == 'dark' %>
+          Dark
+        </label>
+      </div>
+    </div>
+
+    <div>
+      <%= f.label :foreground_color, 'Cor de frente (texto/ícone)' %>
+      <%= f.color_field :foreground_color, value: (@agency.foreground_color.presence || '#1f2937') %>
+    </div>
+
+    <div>
+      <%= f.label :background_color, 'Cor de fundo' %>
+      <%= f.color_field :background_color, value: (@agency.background_color.presence || '#ffffff') %>
+    </div>
+
+    <div>
+      <%= f.label :color, 'Cor primária (botões / destaque)' %>
+      <%= f.color_field :color, value: (@agency.color.presence || '#008060') %>
+    </div>
+
+    <div class="space-top">
+      <%= f.submit class: 'btn btn-primary' %>
+      <%= link_to 'Cancelar', root_path, class: 'btn btn-ghost' %>
+    </div>
+  <% end %>
+</div>

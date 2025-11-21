@@ -1,0 +1,31 @@
+<div class="container stack">
+  <h1>Companhias Aéreas</h1>
+  <%= link_to 'Nova Companhia', new_airline_path, class: 'btn btn-primary' %>
+  <table class="table" style="margin-top:12px">
+    <thead>
+      <tr>
+        <th>Nome</th>
+        <th>IATA</th>
+        <th>Logo</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @airlines.each do |a| %>
+        <tr>
+          <td><%= link_to a.name, airline_path(a) %></td>
+          <td><%= a.codigo_iata %></td>
+          <td>
+            <% if a.logo.attached? %>
+              <%= image_tag url_for(a.logo), alt: a.name, style: 'height:32px' %>
+            <% end %>
+          </td>
+          <td>
+            <%= link_to 'Editar', edit_airline_path(a), class: 'btn btn-sm' %>
+            <%= link_to 'Excluir', airline_path(a), method: :delete, data: { confirm: 'Confirma?' }, class: 'btn btn-sm btn-danger' %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,270 @@
+/*
+ * This is a manifest file that'll be compiled into application.css.
+ *
+ * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
+ * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
+ * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
+ * depending on specificity.
+ *
+ * Consider organizing styles into separate files for maintainability.
+ */
+
+/* Base theme (inspirado no Polaris/Shopify): limpo, sutil, com foco em legibilidade e ações primárias. */
+
+/* CSS Variables */
+:root {
+	--bg: #f6f6f7;
+	--surface: #ffffff;
+	--text: #1f2937; /* slate-800 */
+	--muted: #6b7280; /* slate-500 */
+	--border: #e5e7eb; /* gray-200 */
+	--shadow: 0 1px 2px rgba(16,24,40,.06), 0 1px 3px rgba(16,24,40,.1);
+
+	--primary: #008060; /* Shopify green */
+	--primary-600: #006e52;
+	--primary-700: #005e46;
+	--danger: #d82c0d; /* Shopify red */
+	--danger-700: #a21c0a;
+	--ring: 2px solid rgba(0,128,96,.35);
+}
+
+/* Reset suave + tipografia */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+	margin: 0;
+	font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+	background: var(--bg);
+	color: var(--text);
+	line-height: 1.5;
+}
+
+/* Layout */
+.container {
+	max-width: 1100px;
+	margin: 0 auto;
+	padding: 1.25rem; /* 20px */
+}
+
+.card {
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: 12px;
+	box-shadow: var(--shadow);
+}
+
+/* Topbar */
+.topbar {
+	position: sticky;
+	top: 0;
+	z-index: 10;
+	border-bottom: 1px solid var(--border);
+	background: var(--surface);
+	box-shadow: var(--shadow);
+	display: flex; gap: .5rem; align-items: center;
+	padding: .6rem 1rem;
+}
+.topbar .spacer { margin-left: auto; }
+
+/* Botões */
+.btn {
+	display: inline-block;
+	padding: .45rem .8rem;
+	border: 1px solid #cbd5e1; /* slate-300 */
+	border-radius: 999px; /* arredondado */
+	background: #fff;
+	color: var(--text);
+	text-decoration: none;
+	transition: background .15s ease, border-color .15s ease, transform .02s ease-in-out;
+}
+.btn-sm { padding: .25rem .55rem; font-size: .85rem; }
+.btn:hover { background: #f8fafc; border-color: #94a3b8; }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible { outline: var(--ring); outline-offset: 2px; }
+
+.btn-primary {
+	border-color: var(--primary);
+	background: var(--primary);
+	color: #fff;
+}
+.btn-primary:hover { background: var(--primary-600); border-color: var(--primary-600); }
+.btn-primary:active { background: var(--primary-700); border-color: var(--primary-700); }
+
+.btn-danger {
+	border-color: var(--danger);
+	background: var(--danger);
+	color: #fff;
+}
+.btn-danger:hover { background: var(--danger-700); border-color: var(--danger-700); }
+.btn-danger:active { background: var(--danger-700); border-color: var(--danger-700); }
+
+.btn-outline { background: transparent; }
+
+/* Global: aplicar estilo de pílula a todos os links e botões por padrão */
+a,
+button,
+input[type="submit"],
+input[type="button"] {
+	display: inline-block;
+	padding: .45rem .8rem;
+	border: 1px solid #cbd5e1; /* slate-300 */
+	border-radius: 999px; /* pílula */
+	background: #fff;
+	color: var(--text);
+	text-decoration: none;
+	transition: background .15s ease, border-color .15s ease, transform .02s ease-in-out;
+}
+a:hover,
+button:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover { background: #f8fafc; border-color: #94a3b8; }
+a:active,
+button:active,
+input[type="submit"]:active,
+input[type="button"]:active { transform: translateY(1px); }
+a:focus-visible,
+button:focus-visible,
+input[type="submit"]:focus-visible,
+input[type="button"]:focus-visible { outline: var(--ring); outline-offset: 2px; }
+
+/* Variante neutra leve (ghost) */
+.btn-ghost { background: transparent; color: var(--text); border-color: #cbd5e1; }
+.btn-ghost:hover { background: #f8fafc; }
+
+/* Opt-out: usar link de texto puro quando necessário */
+.link-plain,
+.link-plain:hover,
+.link-plain:focus,
+.link-plain:focus-visible {
+	background: transparent !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	padding: 0 !important;
+	text-decoration: underline !important;
+	color: var(--primary) !important;
+	outline: none !important;
+}
+
+/* Títulos e textos */
+h1, h2, h3 { line-height: 1.2; margin: .5rem 0 1rem; }
+h1 { font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2rem); }
+h2 { font-size: 1.35rem; }
+h3 { font-size: 1.05rem; color: var(--muted); }
+
+/* Tabelas */
+table {
+	width: 100%;
+	border-collapse: separate;
+	border-spacing: 0;
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: 10px;
+	overflow: hidden;
+	box-shadow: var(--shadow);
+}
+table th, table td { padding: .7rem .9rem; text-align: left; }
+table thead { background: #f8fafc; color: #0f172a; }
+table tbody tr:not(:last-child) td { border-bottom: 1px solid var(--border); }
+table tbody tr:hover { background: #fafafa; }
+
+/* Compactar botões/links dentro de tabelas */
+table td a,
+table td button,
+table td input[type="submit"],
+table td input[type="button"] {
+	padding: .25rem .55rem;
+	font-size: .85rem;
+}
+table td .cluster { gap: .35rem; }
+
+/* Formulários */
+label { display: block; font-weight: 600; margin: .6rem 0 .25rem; }
+input[type="text"], input[type="email"], input[type="password"], input[type="datetime-local"], select, textarea {
+	width: 100%;
+	padding: .55rem .7rem;
+	border: 1px solid #cbd5e1;
+	border-radius: 10px;
+	background: #fff;
+	color: var(--text);
+}
+input:focus, select:focus, textarea:focus { outline: var(--ring); border-color: var(--primary); }
+
+input[type="file"] { display: block; margin-top: .35rem; }
+/* Botão de escolher arquivo com estilo pílula */
+input[type="file"]::file-selector-button {
+	padding: .45rem .8rem;
+	border: 1px solid #cbd5e1;
+	border-radius: 999px;
+	background: #fff;
+	color: var(--text);
+	cursor: pointer;
+	margin-right: .6rem;
+}
+input[type="file"]::file-selector-button:hover { background: #f8fafc; border-color: #94a3b8; }
+input[type="file"]::file-selector-button:active { transform: translateY(1px); }
+input[type="file"]:focus-visible { outline: var(--ring); outline-offset: 2px; }
+
+/* Flash messages */
+.notice, .alert {
+	margin: .75rem auto 0;
+	padding: .7rem .9rem;
+	border-radius: 10px;
+	max-width: 1100px;
+}
+.notice { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
+.alert  { background: #fef2f2; border: 1px solid #fecaca; color: #7f1d1d; }
+
+/* Utilitários */
+.stack-sm > * + * { margin-top: .5rem; }
+.stack > * + * { margin-top: 1rem; }
+.cluster { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+.nowrap { flex-wrap: nowrap; }
+.space-top { margin-top: 1rem; }
+.muted { color: var(--muted); }
+
+/* Baggage icons layout: align icons horizontally with consistent sizing */
+.baggage-icons {
+	display: flex;
+	flex-direction: column; /* align vertically */
+	gap: 12px;
+	margin-top: 6px;
+	align-items: center;
+}
+.baggage-icons img,
+.baggage-icon {
+	display: block;
+	object-fit: contain;
+}
+
+/* Double the previous default size (previously ~44px). Provide proportional sizes per type. */
+.baggage-icon.small { width: 72px; height: 72px; }
+.baggage-icon.medium { width: 88px; height: 88px; }
+.baggage-icon.large { width: 104px; height: 104px; }
+
+/* Grid layout so labels sit above matching icons horizontally */
+.baggage-block {
+	display: block;
+}
+.baggage-labels {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 12px;
+	align-items: center;
+	margin-bottom: 8px;
+}
+.baggage-label {
+	/* align labels to the left edge of the right column, matching the passenger label style */
+	text-align: left;
+	font-weight: 600;
+	color: var(--text);
+	font-size: 0.95rem;
+	padding-left: 6px;
+}
+.baggage-grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 12px;
+	align-items: center;
+}
+.baggage-cell { text-align: left; }
+.baggage-placeholder { width: 1px; height: 1px; display: inline-block; }

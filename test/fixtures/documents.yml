@@ -1,0 +1,11 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  file_url: MyString
+  document_type: MyString
+  pax_id: 
+
+two:
+  file_url: MyString
+  document_type: MyString
+  pax_id: 

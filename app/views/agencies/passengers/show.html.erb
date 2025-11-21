@@ -1,0 +1,10 @@
+<div class="container">
+  <div class="card">
+    <h1><%= @passenger.name.presence || 'Passageiro' %></h1>
+    <p><strong>CPF:</strong> <%= @passenger.cpf %></p>
+    <p><strong>Reserva (PNR):</strong> <%= @passenger.booking&.pnr %></p>
+    <div class="space-top">
+      <%= link_to 'Voltar', agencies_passengers_path, class: 'btn btn-ghost' %>
+    </div>
+  </div>
+</div>

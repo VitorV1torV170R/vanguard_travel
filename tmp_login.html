@@ -1,0 +1,111 @@
+<!-- BEGIN app/views/layouts/application.html.erb --><!DOCTYPE html>
+<html>
+  <head>
+    <title>Vanguard Travel</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="csrf-param" content="authenticity_token" />
+<meta name="csrf-token" content="GNkj1NoLEucbSX80oXVBR0FWMTuO8bQ5L-xLuSIBksHo1iaQPSrovuUMtarXI3Og-KSyW0grlgcWAvGXxTKxtw" />
+    
+
+    
+
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <link rel="stylesheet" href="/assets/application-510249ad.css" data-turbo-track="reload" />
+    <script type="importmap" data-turbo-track="reload">{
+  "imports": {
+    "application": "/assets/application-bfcdf840.js",
+    "@hotwired/turbo-rails": "/assets/turbo.min-c1e82531.js",
+    "@hotwired/stimulus": "/assets/stimulus.min-4b1e420e.js",
+    "@hotwired/stimulus-loading": "/assets/stimulus-loading-1fc53fe7.js",
+    "controllers/airport_autocomplete_controller": "/assets/controllers/airport_autocomplete_controller-b44ca7a9.js",
+    "controllers/application": "/assets/controllers/application-3affb389.js",
+    "controllers/hello_controller": "/assets/controllers/hello_controller-708796bd.js",
+    "controllers": "/assets/controllers/index-ee64e1f1.js"
+  }
+}</script>
+<link rel="modulepreload" href="/assets/application-bfcdf840.js">
+<link rel="modulepreload" href="/assets/turbo.min-c1e82531.js">
+<link rel="modulepreload" href="/assets/stimulus.min-4b1e420e.js">
+<link rel="modulepreload" href="/assets/stimulus-loading-1fc53fe7.js">
+<link rel="modulepreload" href="/assets/controllers/airport_autocomplete_controller-b44ca7a9.js">
+<link rel="modulepreload" href="/assets/controllers/application-3affb389.js">
+<link rel="modulepreload" href="/assets/controllers/hello_controller-708796bd.js">
+<link rel="modulepreload" href="/assets/controllers/index-ee64e1f1.js">
+<script type="module">import "application"</script>
+    <style>
+      :root {
+        --primary: #008060;
+        --bg: #ffffff;
+        --text: #1f2937;
+        /* derived shades for hover/active; fallback to primary when color-mix unsupported */
+        --primary-600: color-mix(in srgb, var(--primary) 85%, black 15%);
+        --primary-700: color-mix(in srgb, var(--primary) 70%, black 30%);
+      }
+
+      /* Ensure the global page background/text follow the agency theme */
+      body { background: var(--bg) !important; color: var(--text) !important; }
+
+      /* Primary button hover/active should use derived shades */
+      .btn-primary:hover { background: var(--primary-600) !important; border-color: var(--primary-600) !important; }
+      .btn-primary:active { background: var(--primary-700) !important; border-color: var(--primary-700) !important; }
+
+      /* Make bold descriptions emphasize with the agency primary color */
+      strong, b { color: var(--primary) !important; }
+  /* Keep logout button/form inline in the topbar */
+  .inline-form { display: inline; }
+
+    </style>
+  </head>
+
+  <body>
+    <div class="topbar">
+      <span><strong>Vanguard Travel</strong></span>
+
+        <span class="spacer"></span>
+          <a class="btn btn-sm btn-primary" data-turbo="false" href="/users/sign_in">Entrar</a>
+          <!-- %= link_to 'Cadastrar', new_user_registration_path, class: 'btn btn-sm btn-primary', data: { turbo: false } % -->
+    </div>
+
+
+    <main class="container stack">
+      <!-- BEGIN app/views/devise/sessions/new.html.erb --><h2>Entrar</h2>
+
+<form class="new_user" id="new_user" action="/users/sign_in" accept-charset="UTF-8" method="post"><input type="hidden" name="authenticity_token" value="MZef9uptNYM-ECAn_8f2lejClGtjz0j_YX0y7vYSWdJ5Jes4P-noYLYDByE09UVittdSyrWZUJ0ATAp9z1LHKg" autocomplete="off" />
+  <div class="field">
+    <label for="user_email">Email</label><br />
+    <input autofocus="autofocus" autocomplete="email" type="email" value="" name="user[email]" id="user_email" />
+  </div>
+
+  <div class="field">
+    <label for="user_senha">Senha</label><br />
+    <input autocomplete="current-password" type="password" name="user[password]" id="user_password" />
+  </div>
+
+    <div class="field">
+      <input name="user[remember_me]" type="hidden" value="0" autocomplete="off" /><input type="checkbox" value="1" name="user[remember_me]" id="user_remember_me" />
+      <label for="user_remember_me">Remember me</label>
+    </div>
+
+  <div class="actions">
+    <input type="submit" name="commit" value="Entrar" class="btn btn-primary" data-disable-with="Entrar" />
+  </div>
+</form>
+<!-- BEGIN app/views/devise/shared/_links.html.erb -->
+  <a href="/users/sign_up">Criar conta</a><br />
+
+  <a href="/users/password/new">Esqueceu sua senha?</a><br />
+
+
+
+<!-- END app/views/devise/shared/_links.html.erb -->
+<!-- END app/views/devise/sessions/new.html.erb -->
+    </main>
+  </body>
+</html>
+<!-- END app/views/layouts/application.html.erb -->

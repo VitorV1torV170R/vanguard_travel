@@ -1,0 +1,2 @@
+module Passenger::SessionsHelper
+end

@@ -1,0 +1,15 @@
+<div class="container">
+  <div class="card">
+    <h1><%= @agency.name %></h1>
+    <% if @agency.logo.attached? %>
+      <div class="space-top">
+        <%= image_tag url_for(@agency.logo), alt: 'Logo', style: 'max-height:120px; max-width:240px;' %>
+      </div>
+    <% end %>
+    <p class="muted"><%= @agency.description.presence || "Sem descrição" %></p>
+    <div class="cluster space-top">
+      <%= link_to 'Abrir painel da agência', agencies_root_path, class: 'btn btn-primary' %>
+      <%= link_to 'Editar', edit_agency_path(@agency), class: 'btn btn-ghost' %>
+    </div>
+  </div>
+</div>

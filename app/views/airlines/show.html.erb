@@ -1,0 +1,14 @@
+<div class="container stack">
+  <h1><%= @airline.name %></h1>
+  <p><strong>IATA:</strong> <%= @airline.codigo_iata.presence || '-' %></p>
+  <p><strong>Empresa:</strong> <%= @airline.company.presence || '-' %></p>
+  <% if @airline.logo.attached? %>
+    <div style="margin-top:12px">
+      <%= image_tag url_for(@airline.logo), alt: @airline.name, style: 'max-height:120px' %>
+    </div>
+  <% end %>
+  <div style="margin-top:12px">
+    <%= link_to 'Editar', edit_airline_path(@airline), class: 'btn btn-primary' %>
+    <%= link_to 'Voltar', airlines_path, class: 'btn btn-ghost' %>
+  </div>
+</div>

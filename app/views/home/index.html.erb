@@ -1,0 +1,34 @@
+<div class="container stack">
+  <% if @agency.present? %>
+    <h1 style="text-align:center"><strong><%= @agency.name %></strong></h1>
+  <% end %>
+  <div class="cluster" style="gap:2rem; justify-content:center; flex-wrap:wrap;">
+    <!-- Painel 1: Agência ou CTA para criar agência -->
+    <div class="card" style="min-width:320px; max-width:370px; flex:1 1 340px;">
+      <% if @agency.present? %>
+  <div class="cluster" style="justify-content:center;">
+          <div>
+            <!-- p class="muted"><%= @agency.description.presence || "Nenhuma descrição" %></p -->
+          </div>
+          <% if @agency.logo.attached? %>
+            <div style="display:flex; justify-content:center; align-items:center;">
+              <%= image_tag url_for(@agency.logo), alt: 'Logo', style: 'max-height:320px; max-width:640px; display:block; margin:0 auto;' %>
+            </div>
+          <% end %>
+        </div>
+        <div class="cluster space-top">
+          <%= link_to 'Painel da agência', agencies_root_path, class: 'btn btn-primary' %>
+          <% if user_signed_in? && current_user.agency == @agency %>
+            <%= link_to 'Editar agência', edit_agency_path(@agency), class: 'btn btn-ghost' if respond_to?(:edit_agency_path) %>
+          <% end %>
+        </div>
+      <% else %>
+        <h2>Nenhuma agência encontrada</h2>
+        <p class="muted">Crie sua agência para começar a gerenciar reservas e alertas.</p>
+        <div class="space-top">
+          <%= link_to 'Criar nova agência', new_agency_path, class: 'btn btn-primary' if respond_to?(:new_agency_path) %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,31 @@
+<div class="container">
+  <h1>Passageiros - <%= @agency.name %></h1>
+  <!-- Botão para criar novo passageiro -->
+  <div class="space-top">
+    <div class="cluster">
+      <%= link_to 'Novo passageiro', new_agencies_passenger_path, class: 'btn btn-primary' %>
+    </div>
+  </div>
+  <div class="card space-top">
+    <table>
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>CPF</th>
+          <th>Reservas</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @passengers.each do |pax| %>
+          <tr>
+            <td><%= pax.name %></td>
+            <td><%= pax.cpf %></td>
+            <td><%= pax.bookings.first&.pnr %></td>
+            <td><%= link_to 'Ver', agencies_passenger_path(pax), class: 'btn btn-sm' %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

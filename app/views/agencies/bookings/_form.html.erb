@@ -1,0 +1,135 @@
+<%= form_with(model: [:agencies, @booking], local: true, class: 'stack') do |f| %>
+  <div class="card stack">
+    <div class="stack-sm">
+      <label for="booking_pnr">Localizador (PNR)</label>
+      <%= f.text_field :pnr, maxlength: 8, required: true %>
+
+      <label for="booking_trip_type">Viagem</label>
+      <div class="cluster" style="gap:1rem;">
+        <div>
+          <%= f.radio_button :trip_type, 'one_way', id: 'booking_trip_one_way' %>
+          <label for="booking_trip_one_way">Ida</label>
+        </div>
+        <div>
+          <%= f.radio_button :trip_type, 'return', id: 'booking_trip_return' %>
+          <label for="booking_trip_return">Volta</label>
+        </div>
+        <div>
+          <%= f.radio_button :trip_type, 'round_trip', id: 'booking_trip_round' %>
+          <label for="booking_trip_round">Ida e volta</label>
+        </div>
+      </div>
+
+      <label for="booking_status">Status</label>
+      <%= f.text_field :status, required: true %>
+
+      <label for="booking_boarding_time">Horário da Reserva</label>
+      <%= f.datetime_local_field :boarding_time %>
+
+      <label for="booking_airline">Companhia Aérea</label>
+      <%# Select airline from airlines table; store airline name in booking.airline (string column) %>
+      <%= f.select :airline, options_from_collection_for_select(Airline.order(:name), :name, :name, f.object.airline), { include_blank: 'Selecione uma companhia' }, class: 'form-control' %>
+
+      <label>Tipo de Voo</label>
+      <div class="cluster" style="gap:1rem;">
+        <div>
+          <%= f.radio_button :direct_flight, true, id: 'booking_direct_flight_true' %>
+          <label for="booking_direct_flight_true">Direto</label>
+        </div>
+        <div>
+          <%= f.radio_button :direct_flight, false, id: 'booking_direct_flight_false' %>
+          <label for="booking_direct_flight_false">Com escala</label>
+        </div>
+      </div>
+
+      <label for="booking_origin">Origem</label>
+      <div data-controller="airport-autocomplete" class="relative">
+        <%= text_field_tag :origin_search, (@origin_search_text || (f.object.origin_airport && "#{f.object.origin_airport.city} (#{f.object.origin_airport.country}) - #{f.object.origin_airport.code} - #{f.object.origin_airport.name}")),
+          class: 'form-control', data: { action: 'input->airport-autocomplete#search', 'airport-autocomplete-target': 'input', 'airport-autocomplete-field-name-value': 'origin' } %>
+        <%= f.hidden_field :origin_airport_id, value: (@origin_search_id || f.object.origin_airport_id), data: { 'airport-autocomplete-target': 'hidden' } %>
+        <div data-airport-autocomplete-target="list" class="autocomplete-list" style="position: absolute; z-index: 50; background: white; border: 1px solid #ddd; display: none;"></div>
+      </div>
+
+      <label for="booking_origin_time">Horário (Origem)</label>
+      <%= f.datetime_local_field :origin_time %>
+
+      <label for="booking_destination">Destino</label>
+      <div data-controller="airport-autocomplete" class="relative">
+        <%= text_field_tag :destination_search, (@destination_search_text || (f.object.destination_airport && "#{f.object.destination_airport.city} (#{f.object.destination_airport.country}) - #{f.object.destination_airport.code} - #{f.object.destination_airport.name}")),
+          class: 'form-control', data: { action: 'input->airport-autocomplete#search', 'airport-autocomplete-target': 'input', 'airport-autocomplete-field-name-value': 'destination' } %>
+        <%= f.hidden_field :destination_airport_id, value: (@destination_search_id || f.object.destination_airport_id), data: { 'airport-autocomplete-target': 'hidden' } %>
+        <div data-airport-autocomplete-target="list" class="autocomplete-list" style="position: absolute; z-index: 50; background: white; border: 1px solid #ddd; display: none;"></div>
+      </div>
+
+      <label for="booking_destination_time">Horário (Destino)</label>
+      <%= f.datetime_local_field :destination_time %>
+      
+      <!-- Volta (preencher apenas para Ida e Volta) -->
+      <div class="divider" style="margin-top:1rem; margin-bottom:0.5rem;"></div>
+      <h3>Dados da Volta (preencher apenas se "Ida e volta")</h3>
+
+      <%# populate return fields when editing based on 2nd flight if present %>
+      <% second_flight = f.object.flights.order(:id)[1] %>
+      <% if second_flight %>
+        <% return_origin_airport = Airport.find_by(code: second_flight.origin) %>
+        <% return_destination_airport = Airport.find_by(code: second_flight.destination) %>
+      <% end %>
+
+      <label for="booking_return_origin">Origem (Volta)</label>
+      <div data-controller="airport-autocomplete" class="relative">
+        <%= text_field_tag 'booking[return_origin_search]', (@return_origin_search_text || (return_origin_airport ? "#{return_origin_airport.city} (#{return_origin_airport.country}) - #{return_origin_airport.code} - #{return_origin_airport.name}" : nil)),
+          class: 'form-control', data: { action: 'input->airport-autocomplete#search', 'airport-autocomplete-target': 'input', 'airport-autocomplete-field-name-value': 'return_origin' } %>
+        <%= hidden_field_tag 'booking[return_origin_airport_id]', (@return_origin_search_id || return_origin_airport&.id), data: { 'airport-autocomplete-target': 'hidden' } %>
+        <div data-airport-autocomplete-target="list" class="autocomplete-list" style="position: absolute; z-index: 50; background: white; border: 1px solid #ddd; display: none;"></div>
+      </div>
+
+      <label for="booking_return_origin_time">Horário (Origem - Volta)</label>
+      <%= tag.input name: 'booking[return_origin_time]', type: 'datetime-local', value: (second_flight&.departure_time&.strftime('%Y-%m-%dT%H:%M')), class: 'form-control' %>
+
+      <label for="booking_return_destination">Destino (Volta)</label>
+      <div data-controller="airport-autocomplete" class="relative">
+        <%= text_field_tag 'booking[return_destination_search]', (@return_destination_search_text || (return_destination_airport ? "#{return_destination_airport.city} (#{return_destination_airport.country}) - #{return_destination_airport.code} - #{return_destination_airport.name}" : nil)),
+          class: 'form-control', data: { action: 'input->airport-autocomplete#search', 'airport-autocomplete-target': 'input', 'airport-autocomplete-field-name-value': 'return_destination' } %>
+        <%= hidden_field_tag 'booking[return_destination_airport_id]', (@return_destination_search_id || return_destination_airport&.id), data: { 'airport-autocomplete-target': 'hidden' } %>
+        <div data-airport-autocomplete-target="list" class="autocomplete-list" style="position: absolute; z-index: 50; background: white; border: 1px solid #ddd; display: none;"></div>
+      </div>
+
+      <label for="booking_return_destination_time">Horário (Destino - Volta)</label>
+      <%= tag.input name: 'booking[return_destination_time]', type: 'datetime-local', value: (second_flight&.arrival_time&.strftime('%Y-%m-%dT%H:%M')), class: 'form-control' %>
+
+      
+      <label for="booking_duration_minutes">Duração (minutos)</label>
+      <%= f.number_field :duration_minutes, min: 0, placeholder: 'ex: 120', style: 'width:140px;' %>
+
+      <label>Bagagem (marque uma ou mais)</label>
+      <div class="cluster" style="gap:1rem;">
+        <div>
+          <%= check_box_tag 'booking[baggage_options][]', 'small', f.object.baggage_options&.include?('small'), id: 'booking_baggage_small' %>
+          <label for="booking_baggage_small">ITEM PESSOAL</label>
+        </div>
+        <div>
+          <%= check_box_tag 'booking[baggage_options][]', 'medium', f.object.baggage_options&.include?('medium'), id: 'booking_baggage_medium' %>
+          <label for="booking_baggage_medium">BAGAGEM DE MÃO</label>
+        </div>
+        <div>
+          <%= check_box_tag 'booking[baggage_options][]', 'large', f.object.baggage_options&.include?('large'), id: 'booking_baggage_large' %>
+          <label for="booking_baggage_large">BAGAGEM DESPACHADA</label>
+        </div>
+      </div>
+
+      <!-- label for="booking_total_passengers">Total de Passageiros</label -->
+      <!-- %= f.number_field :total_passengers, min: 1 % -->
+
+      <label for="booking_notes">Notas</label>
+      <%= f.text_area :notes, rows: 2 %>
+
+      <label for="booking_pax_cpf">Passageiro (CPF)</label>
+      <%= f.text_field :pax_cpf, placeholder: 'Somente números, ex: 11122233344' %>
+      <small>Se o CPF corresponder a um passageiro existente, ele será vinculado automaticamente.</small>
+        <div class="space-top">
+          <%= f.submit class: 'btn btn-primary' %>
+          <%= link_to 'Cancelar', agencies_bookings_path, class: 'btn btn-ghost' %>
+        </div>
+    </div>
+  </div>
+<% end %>

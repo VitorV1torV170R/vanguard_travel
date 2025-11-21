@@ -1,0 +1,14 @@
+<div class="container stack">
+  <h1>Acesso Rápido - Passageiro</h1>
+  <div class="card">
+    <%= form_with url: passenger_quick_access_path, local: true do |f| %>
+      <label for="cpf">CPF</label>
+      <%= f.text_field :cpf, placeholder: '000.000.000-00', required: true %>
+      <label for="pnr">Localizador (PNR)</label>
+      <%= f.text_field :pnr, placeholder: 'Ex: ABC1234', required: true %>
+      <div class="space-top">
+        <%= f.submit 'Acessar reserva', class: 'btn btn-primary' %>
+      </div>
+    <% end %>
+  </div>
+</div>

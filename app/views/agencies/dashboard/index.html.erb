@@ -1,0 +1,45 @@
+<div class="container stack">
+  <h1>Dashboard</h1>
+  <div class="card cluster space-top" style="align-items:center; justify-content:space-between; padding: .6rem 1rem;">
+    <div>
+      <strong><%= @agency&.name.presence || 'Agência' %></strong>
+      <% if @agency&.logo&.attached? %>
+        <div style="display:inline-block; margin-left:.6rem; vertical-align:middle;">
+          <%= image_tag url_for(@agency.logo), alt: 'Logo', style: 'max-height:48px; max-width:120px;' %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+  <div class="cluster space-top" style="gap:2rem; flex-wrap:wrap;">
+    <div class="card stack" style="min-width:220px;">
+      <h2>Reservas</h2>
+      <div><strong>Total:</strong> <%= @total_bookings %></div>
+      <ul class="stack-sm">
+        <% @bookings.each do |booking| %>
+          <li>
+            <%= link_to booking.pnr, agencies_booking_path(booking), class: 'btn btn-sm' %>
+            <span class="muted">(<%= booking.status %>)</span>
+          </li>
+        <% end %>
+      </ul>
+      <%= link_to 'Ver todas', agencies_bookings_path, class: 'btn btn-outline btn-sm space-top' %>
+    </div>
+    <div class="card stack" style="min-width:220px;">
+      <h2>Alertas</h2>
+      <div><strong>Total:</strong> <%= @total_alerts %></div>
+      <ul class="stack-sm">
+        <% @alerts.each do |alert| %>
+          <li>
+            <span><%= alert.alert_type %>:</span>
+            <span class="muted"><%= alert.status %></span>
+            <span class="muted"><%= l(alert.scheduled_time, format: :short) if alert.scheduled_time %></span>
+          </li>
+        <% end %>
+      </ul>
+      <%= link_to 'Ver alertas', agencies_bookings_path, class: 'btn btn-outline btn-sm space-top' %>
+    </div>
+  </div>
+  <div class="space-top">
+    <%= link_to 'Nova Reserva', new_agencies_booking_path, class: 'btn btn-primary' %>
+  </div>
+</div>

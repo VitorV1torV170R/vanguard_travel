@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Vanguard Travel" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+    <% tv = theme_values rescue { primary: '#008060', foreground: '#1f2937', background: '#ffffff', mode: 'light' } %>
+    <style>
+      :root {
+        --primary: <%= tv[:primary] %>;
+        --bg: <%= tv[:background] %>;
+        --text: <%= tv[:foreground] %>;
+        /* derived shades for hover/active; fallback to primary when color-mix unsupported */
+        --primary-600: color-mix(in srgb, var(--primary) 85%, black 15%);
+        --primary-700: color-mix(in srgb, var(--primary) 70%, black 30%);
+      }
+
+      /* Ensure the global page background/text follow the agency theme */
+      body { background: var(--bg) !important; color: var(--text) !important; }
+
+      /* Primary button hover/active should use derived shades */
+      .btn-primary:hover { background: var(--primary-600) !important; border-color: var(--primary-600) !important; }
+      .btn-primary:active { background: var(--primary-700) !important; border-color: var(--primary-700) !important; }
+
+      /* Make bold descriptions emphasize with the agency primary color */
+      strong, b { color: var(--primary) !important; }
+  /* Keep logout button/form inline in the topbar */
+  .inline-form { display: inline; }
+
+      <% if tv[:mode] == 'dark' %>
+        .card { background: rgba(255,255,255,0.03); border-color: rgba(255,255,255,0.05); }
+        .topbar { background: rgba(255,255,255,0.02); }
+        /* tweak surfaces for darker mode */
+        :root { --surface: rgba(255,255,255,0.02); --border: rgba(255,255,255,0.04); }
+      <% end %>
+    </style>
+  </head>
+
+  <body>
+    <div class="topbar">
+      <span><strong>Vanguard Travel</strong></span>
+
+      <% if user_signed_in? && current_agency.present? %>
+        <div class="spacer"></div>
+        <div class="cluster">
+          <%= link_to 'Início', root_path, class: 'btn btn-ghost btn-sm' %>
+          <%= link_to 'Agência', agencies_root_path, class: 'btn btn-ghost btn-sm' %>
+          <%= link_to 'Reservas', agencies_bookings_path, class: 'btn btn-ghost btn-sm' %>
+          <%= link_to 'Passageiros', agencies_passengers_path, class: 'btn btn-ghost btn-sm' %>
+          <%= link_to 'Editar Agência', edit_agency_path(current_agency), class: 'btn btn-outline btn-sm' %>
+        </div>
+        <span class="spacer"></span>
+        <span>Olá, <%= current_user.name.presence || current_user.email %></span>
+  <%= button_to 'Sair', destroy_user_session_path, method: :delete, form: { class: 'inline-form' }, class: 'btn btn-sm btn-outline' %>
+      <% else %>
+        <span class="spacer"></span>
+        <% if user_signed_in? %>
+          <span>Olá, <%= current_user.name.presence || current_user.email %></span>
+          <%= button_to 'Sair', destroy_user_session_path, method: :delete, form: { class: 'inline-form' }, class: 'btn btn-sm btn-outline' %>
+        <% else %>
+          <%= link_to 'Entrar', new_user_session_path, class: 'btn btn-sm btn-primary', data: { turbo: false } %>
+          <!-- %= link_to 'Cadastrar', new_user_registration_path, class: 'btn btn-sm btn-primary', data: { turbo: false } % -->
+        <% end %>
+      <% end %>
+    </div>
+
+    <% if notice %>
+      <div class="notice"><%= notice %></div>
+    <% end %>
+    <% if alert %>
+      <div class="alert"><%= alert %></div>
+    <% end %>
+
+    <main class="container stack">
+      <%= yield %>
+    </main>
+  </body>
+</html>

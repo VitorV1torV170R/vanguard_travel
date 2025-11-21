@@ -1,0 +1,95 @@
+<div class="container stack">
+  <h1>Detalhes da Reserva</h1>
+  <div class="card stack">
+    <h2>Localizador: <%= @booking.pnr %></h2>
+    <div class="stack-sm">
+      <%# Show first linked passenger name (booking has_many :paxes through booking_paxes) %>
+      <% pax = @booking.primary_pax %>
+      <div><strong>Passageiro:</strong> <%= pax.present? ? pax.name : '-' %></div>
+      
+      <div><strong>Horário de Reserva:</strong> <%= l(@booking.boarding_time, format: :short) if @booking.boarding_time %></div>
+
+      <div><strong>Status:</strong> <%= @booking.status %></div>
+
+      <div><strong>Viagem:</strong> <%= format_trip_type(@booking.trip_type) %></div>
+
+      <%# -- Outbound (Ida) display: prefer booking associations, fallback to flight codes -- %>
+      <% outbound = @booking.flights.order(:id).first %>
+      <% outbound_origin_airport = @booking.origin_airport || (outbound && Airport.find_by(code: outbound.origin)) %>
+      <% outbound_destination_airport = @booking.destination_airport || (outbound && Airport.find_by(code: outbound.destination)) %>
+      <% outbound_origin_label = if outbound_origin_airport.present?
+        "#{outbound_origin_airport.city} (#{outbound_origin_airport.country}) - #{outbound_origin_airport.code} - #{outbound_origin_airport.name}"
+      else
+        outbound&.origin
+      end %>
+      <% outbound_destination_label = if outbound_destination_airport.present?
+        "#{outbound_destination_airport.city} (#{outbound_destination_airport.country}) - #{outbound_destination_airport.code} - #{outbound_destination_airport.name}"
+      else
+        outbound&.destination
+      end %>
+      <div><strong>Origem:</strong>
+        <%= outbound_origin_label.presence || '-' %>
+      </div>
+      <div><strong>Destino:</strong>
+        <%= outbound_destination_label.presence || '-' %>
+      </div>
+      <%# -- Return (Volta) display: if round_trip or second flight exists, show inverted values or second flight -- %>
+      <% if @booking.trip_type == 'round_trip' || @booking.flights.size >= 2 %>
+        <% return_flight = @booking.flights.order(:id)[1] %>
+        <% if return_flight %>
+          <% return_origin_airport = Airport.find_by(code: return_flight.origin) %>
+          <% return_destination_airport = Airport.find_by(code: return_flight.destination) %>
+          <% return_origin_label = if return_origin_airport.present?
+            "#{return_origin_airport.city} (#{return_origin_airport.country}) - #{return_origin_airport.code} - #{return_origin_airport.name}"
+          else
+            return_flight.origin
+          end %>
+          <% return_destination_label = if return_destination_airport.present?
+            "#{return_destination_airport.city} (#{return_destination_airport.country}) - #{return_destination_airport.code} - #{return_destination_airport.name}"
+          else
+            return_flight.destination
+          end %>
+          <div style="margin-top:.5rem;"><strong>Origem (Volta):</strong> <%= return_origin_label.presence || '-' %></div>
+          <div><strong>Destino (Volta):</strong> <%= return_destination_label.presence || '-' %></div>
+        <% else %>
+          <%# If no explicit return flight, show inverted outbound association if available %>
+          <% inv_origin = @booking.destination_airport || (outbound && Airport.find_by(code: outbound.destination)) %>
+          <% inv_dest = @booking.origin_airport || (outbound && Airport.find_by(code: outbound.origin)) %>
+          <% inv_origin_label = if inv_origin.present?
+            "#{inv_origin.city} (#{inv_origin.country}) - #{inv_origin.code} - #{inv_origin.name}"
+          else
+            outbound&.destination
+          end %>
+          <% inv_dest_label = if inv_dest.present?
+            "#{inv_dest.city} (#{inv_dest.country}) - #{inv_dest.code} - #{inv_dest.name}"
+          else
+            outbound&.origin
+          end %>
+          <div style="margin-top:.5rem;"><strong>Origem (Volta):</strong> <%= inv_origin_label.presence || '-' %></div>
+          <div><strong>Destino (Volta):</strong> <%= inv_dest_label.presence || '-' %></div>
+        <% end %>
+      <% end %> 
+
+      <div><strong>Bagagem:</strong> <%= format_baggage(@booking.baggage_options) %></div>
+      <div><strong>Tipo de Voo:</strong> <%= @booking.direct_flight ? 'Direto' : 'Com escala' %></div>
+      <div><strong>Companhia Aérea:</strong> <%= @booking.airline %></div>
+      <div><strong>Total de Passageiros:</strong> <%= @booking.total_passengers %></div>
+      <div><strong>Notas:</strong> <%= @booking.notes.presence || '-' %></div>
+      
+    </div>
+    <div class="cluster space-top">
+      <%= link_to 'Editar', edit_agencies_booking_path(@booking), class: 'btn btn-sm' %>
+      <%= link_to 'Excluir', agencies_booking_path(@booking), method: :delete, data: { confirm: 'Tem certeza?' }, class: 'btn btn-danger btn-sm' %>
+      <%= button_to 'Gerar Link Direto', generate_direct_link_agencies_booking_path(@booking), method: :post, class: 'btn btn-outline btn-sm' %>
+      <%= button_to 'Agendar Alerta', schedule_alert_agencies_booking_path(@booking), method: :post, class: 'btn btn-outline btn-sm' %>
+      <%= link_to 'Voltar', agencies_bookings_path, class: 'btn btn-ghost btn-sm' %>
+    </div>
+    <% if flash[:notice] %>
+      <div class="notice space-top" style="white-space:pre-wrap;"><%= flash[:notice] %></div>
+    <% end %>
+    <div class="space-top">
+      <strong>Link público por PNR:</strong>
+      <div><%= link_to passenger_booking_by_pnr_path(@booking.pnr), passenger_booking_by_pnr_path(@booking.pnr), target: '_blank' %></div>
+    </div>
+  </div>
+</div>

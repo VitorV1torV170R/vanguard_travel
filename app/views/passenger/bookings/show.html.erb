@@ -1,0 +1,199 @@
+<div class="container stack">
+  <div style="display:flex;align-items:center;gap:12px;">
+    <%# Prefer explicit user-provided file name 'imagem avião.png' if present, otherwise fallback to booking-icon.* lookup %>
+    <% user_img_path = Rails.root.join('app','assets','images','imagem avião.png') %>
+    <% if File.exist?(user_img_path) %>
+      <%= image_tag 'imagem avião.png', alt: 'Ícone reserva', style: 'width:100px;height:80px;flex:0 0 auto;' %>
+    <% elsif (icon = find_asset_image('booking-icon')) %>
+      <%= image_tag icon, alt: 'Ícone reserva', style: 'width:100px;height:100px;flex:0 0 auto;' %>
+    <% else %>
+      <%# fallback empty spacer to keep layout if no icon file present (doubled size) %>
+      <div style="width:80px;height:80px;flex:0 0 auto; background:#f6f6f6;border-radius:6px"></div>
+    <% end %>
+    <h1 style="margin:0">Detalhes da Reserva</h1>
+  </div>
+  <!-- Boarding pass style card -->
+  <div class="boarding-pass" style="background:#fff;border-radius:8px;padding:18px;margin-bottom:18px;box-shadow:0 6px 18px rgba(0,0,0,0.12);color:#111">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <!-- Airline / logo -->
+        <% airline_record = Airline.where('lower(name) = ?', @booking.airline.to_s.downcase).first if @booking.airline.present? %>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="display:flex;flex-direction:column;align-items:flex-start;gap:14px;min-width:84px;">
+            <div style="width:84px;height:48px;display:flex;align-items:center;justify-content:center;background:#f6f6f6;border-radius:6px;">
+              <% if airline_record&.logo&.attached? %>
+                <%= image_tag url_for(airline_record.logo), alt: airline_record.name, style: 'max-height:80px;max-width:120px;object-fit:contain' %>
+              <% else %>
+                <strong style="font-size:14px;color:#0b63a7"><%= @booking.airline.presence || 'AIR' %></strong>
+              <% end %>
+            </div>
+
+            <%# Nome da companhia abaixo do logo (fallback para `@booking.airline`) %>
+            <div style="font-size:13px;font-weight:600;color:#111;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+              <% if airline_record&.name.present? %>
+                <%= airline_record.name %>
+              <% elsif @booking.airline.present? %>
+                <%= @booking.airline %>
+              <% else %>
+                <span style="font-size:12px;color:#666">Operadora desconhecida</span>
+              <% end %>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:12px;color:#555">Localizador</div>
+          <div style="font-size:28px;font-weight:700;letter-spacing:2px"><%= @booking.pnr %></div>
+        </div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:12px;color:#555">Status</div>
+        <div style="font-weight:600;color:#0b8a4a"><%= @booking.status %></div>
+      </div>
+    </div>
+
+    <hr style="border:none;border-top:1px dashed #e6e6e6;margin:14px 0">
+
+    <div style="display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap">
+      <div style="flex:1;min-width:220px">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;color:#333;font-weight:600">
+          <span style="font-size:18px">Ida | Origem → Destino</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px">
+          <div>
+            <div style="font-size:11px;color:#666">Partida</div>
+            <div style="font-weight:600">
+              <% outbound_code = @booking.origin_airport&.code || @booking.flights.order(:id).first&.origin %>
+              <% outbound_city = @booking.origin_city_or_associated || (@booking.origin_airport_id && ::Airport.find_by(id: @booking.origin_airport_id)&.city) || (outbound_code && ::Airport.find_by(code: outbound_code)&.city) %>
+              <%= outbound_city.presence || outbound_code.presence || '-' %>
+              <% if @booking.origin_time %> — <%= l(@booking.origin_time, format: :short) %><% end %>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:11px;color:#666">Chegada</div>
+            <div style="font-weight:600">
+              <% dest_code = @booking.destination_airport&.code || @booking.flights.order(:id).first&.destination %>
+              <% dest_city = @booking.destination_city_or_associated || (@booking.destination_airport_id && ::Airport.find_by(id: @booking.destination_airport_id)&.city) || (dest_code && ::Airport.find_by(code: dest_code)&.city) %>
+              <%= dest_city.presence || dest_code.presence || '-' %>
+              <% if @booking.destination_time %> — <%= l(@booking.destination_time, format: :short) %><% end %>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:11px;color:#666">Duração</div>
+            <div style="font-weight:600"><%= format_duration(@booking.duration_minutes) if @booking.duration_minutes.present? %></div>
+          </div>
+        </div>
+
+        <%# -- Volta: show second flight (if present) or inverted outbound when round_trip -- %>
+        <% if @booking.trip_type == 'round_trip' || @booking.flights.size >= 2 %>
+          <% ret = @booking.flights.order(:id)[1] %>
+          <div style="border-top:1px dashed #eee;margin-top:8px;padding-top:10px">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;color:#333;font-weight:600">
+              <span style="font-size:18px">Volta | Origem → Destino</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px">
+              <div>
+                <div style="font-size:11px;color:#666">Partida</div>
+                <div style="font-weight:600">
+                  <%# prefer ret flight code, fallback to booking.destination_airport or outbound flight destination. Show city when possible. %>
+                  <% part_code = ret&.origin || @booking.destination_airport&.code || @booking.flights.order(:id).first&.destination %>
+                  <% part_city = (ret && (ret.origin_airport&.city || (::Airport.find_by(code: ret.origin)&.city))) || @booking.destination_city_or_associated || @booking.destination_airport&.city || (part_code && ::Airport.find_by(code: part_code)&.city) %>
+                  <%= part_city.presence || part_code.presence || '-' %>
+                  <% if ret&.departure_time %> — <%= l(ret.departure_time, format: :short) %><% end %>
+                </div>
+              </div>
+              <div>
+                <div style="font-size:11px;color:#666">Chegada</div>
+                <div style="font-weight:600">
+                  <% arr_code = ret&.destination || @booking.origin_airport&.code || @booking.flights.order(:id).first&.origin %>
+                  <% arr_city = (ret && (ret.destination_airport&.city || (::Airport.find_by(code: ret.destination)&.city))) || @booking.origin_city_or_associated || @booking.origin_airport&.city || (arr_code && ::Airport.find_by(code: arr_code)&.city) %>
+                  <%= arr_city.presence || arr_code.presence || '-' %>
+                  <% if ret&.arrival_time %> — <%= l(ret.arrival_time, format: :short) %><% end %>
+                </div>
+              </div>
+              <div>
+                <div style="font-size:11px;color:#666">Duração</div>
+                <div style="font-weight:600">
+                  <% if ret&.departure_time && ret&.arrival_time %>
+                    <% mins = ((ret.arrival_time - ret.departure_time) / 60).to_i %>
+                    <%= format_duration(mins) %>
+                  <% else %>
+                    -
+                  <% end %>
+                </div>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+
+      <div style="min-width:200px">
+
+        <div style="display:flex;gap:10px;align-items:center;margin-bottom:8px">
+          <div>
+            <div style="font-size:11px;color:#666">Passageiro</div>
+            <div style="font-weight:600"><%= @booking.paxes.first&.name %></div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;align-items:center;margin-bottom:8px">
+          <div>
+            <div style="font-size:11px;color:#666">Bagagem</div>
+            <div style="font-weight:600">
+              <%# Render labels and icons in a 3-column grid so labels sit above their images %>
+              <% opts_down = Array(@booking.baggage_options).map(&:to_s).join(' ').downcase %>
+              <% small_selected = opts_down.match?(/small|pequena|item|pessoal/) %>
+              <% med_selected = opts_down.match?(/mão|mao|hand|cabin|medium|m[eé]dia|m[eé]dio/) %>
+              <% large_selected = opts_down.match?(/large|grande|despachada/) %>
+
+              <%# Pre-resolve image paths (prefer public images) %>
+              <% img_small = find_asset_image('small') || find_asset_image('item_pessoal') || find_asset_image('item-pessoal') || find_asset_image('itempessoal') %>
+              <% img_med = find_asset_image('medium') || find_asset_image('hand_baggage') || find_asset_image('hand-baggage') || find_asset_image('bagagem-mao') || find_asset_image('imagem-bagagem-mao') %>
+              <% img_large = find_asset_image('large') || find_asset_image('bagagem_despachada') || find_asset_image('bagagem-despachada') || find_asset_image('bagagemdespachada') %>
+
+              <div class="baggage-block">
+                <div class="baggage-labels" aria-hidden="true">
+                  <span class="baggage-label small">Item pessoal</span>
+                  <span class="baggage-label medium">Bagagem de mão</span>
+                  <span class="baggage-label large">Bagagem despachada</span>
+                </div>
+
+                <div class="baggage-grid">
+                  <div class="baggage-cell">
+                    <% if small_selected && img_small.present? %>
+                      <%= image_tag img_small, alt: 'Item pessoal', class: 'baggage-icon small' %>
+                    <% else %>
+                      <div class="baggage-placeholder small" aria-hidden="true"></div>
+                    <% end %>
+                  </div>
+
+                  <div class="baggage-cell">
+                    <% if med_selected && img_med.present? %>
+                      <%= image_tag img_med, alt: 'Bagagem de mão', class: 'baggage-icon medium' %>
+                    <% else %>
+                      <div class="baggage-placeholder medium" aria-hidden="true"></div>
+                    <% end %>
+                  </div>
+
+                  <div class="baggage-cell">
+                    <% if large_selected && img_large.present? %>
+                      <%= image_tag img_large, alt: 'Bagagem despachada', class: 'baggage-icon large' %>
+                    <% else %>
+                      <div class="baggage-placeholder large" aria-hidden="true"></div>
+                    <% end %>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;align-items:center">
+          <div>
+            <div style="font-size:11px;color:#666">Notas</div>
+            <div style="font-weight:600"><%= @booking.notes.presence || '-' %></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

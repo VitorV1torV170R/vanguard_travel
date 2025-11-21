@@ -1,0 +1,23 @@
+<% # BookingPax model is routed under agencies as "passengers" (routes define agencies_passengers)
+   form_url = @passenger.new_record? ? agencies_passengers_path : agencies_passenger_path(@passenger)
+%>
+<%= form_with model: @passenger, url: form_url, local: true do |f| %>
+  <div class="stack">
+    <label>Nome</label>
+    <%= f.text_field :name %>
+
+    <label>CPF</label>
+    <%= f.text_field :cpf %>
+
+    <label>E-mail</label>
+    <%= f.email_field :email %>
+
+    <label>Telefone</label>
+    <%= f.telephone_field :phone %>
+
+    <div class="space-top">
+      <%= f.submit 'Salvar', class: 'btn btn-primary' %>
+      <%= link_to 'Cancelar', agencies_passengers_path, class: 'btn btn-ghost' %>
+    </div>
+  </div>
+<% end %>

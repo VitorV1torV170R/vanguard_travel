@@ -1,0 +1,53 @@
+<div class="container">
+  <div class="card">
+    <h1>Editar Agência</h1>
+    <%= render 'form' %>
+    <hr>
+    <div class="space-top">
+      <h3>Convidar sócio para a agência</h3>
+      <p>Insira o email de um usuário já cadastrado para associá-lo à sua agência como sócio.</p>
+      <%= form_with url: invite_user_agency_path(@agency), method: :post, local: true do |f| %>
+        <div>
+          <%= label_tag :email, 'Email do sócio' %>
+          <%= email_field_tag :email, nil, required: true %>
+        </div>
+        <div class="space-top">
+          <%= submit_tag 'Convidar sócio', class: 'btn btn-primary' %>
+        </div>
+      <% end %>
+    </div>
+    <hr>
+    <div class="space-top">
+      <h3>Sócios atuais</h3>
+      <% if @agency.users.any? %>
+        <ul>
+          <% @agency.users.each do |u| %>
+            <li>
+              <strong><%= u.email %></strong>
+              <% if u.id == @agency.user_id %>
+                &ndash; <em>dono</em>
+              <% else %>
+                <%# Apenas o owner vê os botões de ação %>
+                <% if current_user && current_user.id == @agency.user_id %>
+                  <div class="cluster">
+                    <%= form_with url: remove_user_agency_path(@agency), method: :post, local: true do |fw| %>
+                      <%= hidden_field_tag :user_id, u.id %>
+                      <%= submit_tag 'Remover sócio', class: 'btn btn-danger btn-sm', data: { confirm: 'Remover este sócio da agência?' } %>
+                    <% end %>
+
+                    <%= form_with url: transfer_owner_agency_path(@agency), method: :post, local: true do |fw| %>
+                      <%= hidden_field_tag :user_id, u.id %>
+                      <%= submit_tag 'Tornar proprietário', class: 'btn btn-ghost btn-sm', data: { confirm: 'Transferir propriedade para este usuário?' } %>
+                    <% end %>
+                  </div>
+                <% end %>
+              <% end %>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p>Nenhum sócio cadastrado.</p>
+      <% end %>
+    </div>
+  </div>
+</div>
